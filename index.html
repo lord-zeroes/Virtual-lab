@@ -3684,5 +3684,447 @@ td input{min-width:75px}
   else boot();
 })();
 </script>
+<style>
+body:has(.vl6-mode){background:var(--pale);font-size:16px;color:var(--navy);color-scheme:light}
+.vl6-mode{display:flex;align-items:center;gap:.4rem;font-weight:800;font-size:16px}
+.vl6-mode select{width:auto;min-height:44px;background:white}
+.vl6-page{--header-height:68px;max-width:58rem;width:100%;margin:auto;padding-bottom:5rem;overflow-wrap:anywhere}
+.vl6-page :is(button,summary,select){min-height:44px}
+.vl6-page :is(p,li,label,summary,button,select,input,output){font-size:1rem}
+.vl6-page .card{border:1px solid var(--line);padding:clamp(14px,3vw,24px);box-shadow:none}
+.vl6-page .bench-card{overflow:visible;min-width:0}
+.vl6-page .bench-host{min-width:0}
+.vl6-page .bench-card>h2,.vl6-page .coach,.vl6-page .progress-chips,.vl6-page .ob-tag,.vl6-page .ob-live>div:first-child>h3,.vl6-page .ob-note,.vl6-page .bench-host>article>p:first-child,.vl6-page .bench-host>article>p[aria-live]{display:none!important}
+.vl6-page[data-phase=ready]>:not(.page-heading,.vl6-brief),.vl6-page:not([data-phase=ready])>.vl6-brief,.vl6-page[data-phase=finish]>:not(.page-heading,.vl6-finish),.vl6-page:not([data-phase=finish])>.vl6-finish{display:none!important}
+.vl6-page header .eyebrow{background:none;color:var(--sky-dark);margin:0;padding:0}
+.vl6-page .page-heading h1{font-size:clamp(24px,4vw,36px);margin-top:.5rem}
+.vl6-page .btn,.vl6-page .bench-host button,.vl6-sheet button{background:white!important;color:var(--navy)!important;border:1px solid var(--sky)!important;border-radius:.75rem;box-shadow:none!important;padding:.5rem .85rem;font-weight:800}
+.vl6-page .vl6-main,.vl6-page .btn.primary{background:var(--orange)!important;border-color:var(--orange)!important}
+.vl6-page .bench-host button[aria-pressed=true]{background:var(--yellow)!important}
+.vl6-brief,.vl6-finish,.vl6-panel{display:grid;gap:1rem}
+.vl6-brief h3,.vl6-finish h3{margin-bottom:.4rem}.vl6-brief :is(ol,ul),.vl6-finish ul{margin:0}
+.vl6-brief fieldset{border:1px solid var(--line);border-radius:.75rem;padding:.5rem 1rem}.vl6-brief legend{font-weight:800}
+.vl6-brief label{display:inline-flex;min-height:44px;align-items:center;gap:.5rem;margin-right:1rem}
+.vl6-brief .formula{margin:0;text-align:left}.vl6-main{justify-self:start}
+.vl6-coach{position:sticky;top:var(--header-height);z-index:12;background:white;border:1px solid var(--sky);border-radius:1rem;padding:.75rem 1rem;display:grid;gap:.4rem}
+.vl6-coach strong,.vl6-kicker{color:var(--sky-dark)}.vl6-coach p{margin:0}.vl6-coach progress{width:100%;height:5px;accent-color:var(--sky-dark);border:0}.vl6-coach progress::-webkit-progress-bar{background:var(--pale)}.vl6-coach progress::-webkit-progress-value{background:var(--sky-dark)}
+.vl6-tools,.vl6-tabs{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap}.vl6-menu{position:relative}.vl6-menu>summary{padding:0 .7rem}.vl6-menu>summary::after{display:none}
+.vl6-menu[open]>div{display:grid;gap:.4rem;position:absolute;z-index:20;top:100%;left:0;width:min(17rem,70vw);max-height:40dvh;overflow:auto;background:white;border:1px solid var(--line);border-radius:.75rem;padding:.6rem;box-shadow:0 6px 20px #1f2a4420}
+.vl6-page [data-vl6-overflow]{display:none!important}.vl6-page [hidden]{display:none!important}
+.vl6-ring{outline:4px solid var(--yellow)!important;outline-offset:4px;animation:vl6-ring .8s ease-in-out 3;scroll-margin-block:12rem 5rem}
+@keyframes vl6-ring{50%{outline-width:8px}}
+.vl6-sheet{position:fixed;z-index:35;left:50%;bottom:0;transform:translateX(-50%);width:min(100%,58rem);background:white;border:1px solid var(--sky);border-radius:1rem 1rem 0 0;padding:.35rem .8rem max(.35rem,env(safe-area-inset-bottom));box-shadow:0 -3px 16px #1f2a4414}
+.vl6-sheet>.vl6-handle{width:100%;border:0!important}.vl6-tabs{flex-wrap:nowrap;overflow-x:auto;padding:.35rem 0}.vl6-tabs button[aria-selected=true]{background:var(--pale)!important;border-color:var(--navy)!important}
+.vl6-panel{max-height:min(48dvh,28rem);overflow:auto;overscroll-behavior:contain;padding:.5rem .2rem 1rem}.vl6-panel:empty::before{content:'Nothing recorded here yet.'}.vl6-panel .card{margin:0}
+.vl6-page[data-mode=exam] .vl6-coach{position:static}.vl6-page[data-mode=exam] .ob-live>p:not(.ob-read){display:none!important}
+@media(max-width:560px){body:has(.vl6-mode) .header-inner{flex-wrap:wrap;gap:.25rem}body:has(.vl6-mode) .brand-sub{display:none}.vl6-mode{margin-left:auto}.vl6-mode span{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}.vl6-coach{padding:.55rem .75rem}.vl6-page .vl6-tools{gap:.2rem}}
+@media(prefers-reduced-motion:reduce){.vl6-ring{animation:none!important}}
+@media print{.vl6-sheet,.vl6-mode,.vl6-coach,.vl6-brief,.vl6-finish{display:none!important}}
+</style>
+<script>
+(()=>{try{
+'use strict';
+const lab=window.Lab;if(!(lab?.registry instanceof Map)||document.querySelector('.vl6-mode'))return;
+const q=(p,s)=>p.querySelector(s),all=(p,s)=>Array.from(p.querySelectorAll(s));
+const n=(tag,text,cls)=>{const x=document.createElement(tag);if(text!=null)x.textContent=text;if(cls)x.className=cls;return x};
+const safe=fn=>(...args)=>{try{return fn(...args)}catch(e){console.warn('Lab guidance:',e)}};
+const button=(label,fn,cls='btn')=>{const b=n('button',label,cls);b.type='button';b.addEventListener('click',safe(fn));return b};
+const list=(items,ordered=false)=>{const x=n(ordered?'ol':'ul');for(const v of items)x.append(n('li',v));return x};
+const words={
+A1:'Wire diameter and length, voltage across the wire, and current through it.',A2:'The balance length and resistance-box setting for each null point.',A3:'Balance lengths for each resistor and their combination.',A4:'The original and half deflections and the two resistance settings.',A5:'The converted instrument reading and the reference meter reading.',A6:'The vibrating length at resonance and the suspended load.',
+AA1:'Voltage and current with DC and AC, with and without the core.',AA2:'The reading, unit and range in each multimeter mode.',AA3:'Which bulbs light and what happens to the fuse.',AA4:'Current and voltage after assembling the specified circuit.',AA5:'Voltage drop at different lengths of the same wire.',AA6:'Meter readings before and after you correct the connections.',
+B1:'Object and sharp-image positions on the optical bench.',B2:'The first image position and the mirror position at coincidence.',B3:'Object and sharp-image positions for each lens setting.',B4:'The two image positions relative to the concave lens.',B5:'The angle of incidence and angle of deviation.',B6:'Microscope readings at the mark, apparent mark and upper surface.',B7:'No-parallax heights before and after adding the liquid.',B8:'Needle heights at coincidence with and without the liquid.',B9:'Diode voltage and current in each bias direction.',
+BA1:'The visible features and conduction behaviour of each component.',BA2:'The multimeter reading for each direction of the leads.',BA3:'Lamp distance and the corresponding LDR resistance.',BA4:'Incidence angle and lateral displacement.',BA5:'Slit width and the width of the central maximum.',BA6:'Object position, image orientation and relative image size.',BA7:'Lens settings and the resulting focal length.',
+C1a:'The mass used and the initial and final burette readings.',C1b:'The mass used and the initial and final burette readings.',C2:'The observation for each preliminary and confirmatory test.',C3a:'Changes in appearance, stability and the dialysis test.',C3b:'Time to the visible endpoint at each setting.',C3c:'The change in temperature and the amounts mixed.',C3d:'Cell potential at each chosen concentration.',C3e:'Distances from the baseline to the spots and solvent front.',C3f:'The mass of crystals recovered compared with the theoretical yield.',C3g:'The mass of product recovered compared with the theoretical yield.',C3h:'Visible changes for each test on the unknown sample.',C3i:'Colour or appearance before and after each food test.'};
+const principles={AA3:'Compare the current in each branch with the current in the supply.',AA4:'Use V = I × R to check the measured voltage and current.',AA6:'Compare the meter readings with the intended circuit behaviour.',B9:'Dynamic resistance: r = ΔV / ΔI.',BA2:'Compare meter readings with the leads in each orientation.',BA3:'Light intensity is proportional to 1 / distance².',C2:'Record a test, an observation and an independent confirmation.',C3a:'Compare stability before and after treatment.',C3h:'Use separate aliquots and compare each observation with the control.',C3i:'Compare the treated sample with its control.'};
+const nudges={A1:['Adjust the rheostat and record five pairs of voltage and current for Wire 1.','Rheostat resistance'],A2:['Move the jockey until the galvanometer reads zero.','Jockey position l'],A3:['Select the resistor for this reading and find its balance point.','Jockey position l'],A4:['Compare the needle positions before and after adjusting the shunt.','Shunt resistance S'],A6:['Adjust the bridge separation and watch for resonance.','Bridge separation l'],AA5:['Change the length and record the voltage drop.','Length l along wire'],B5:['Change the incidence angle and observe the emerging ray.','Angle of incidence i'],B9:['Change the supply setting and read both meters.','Supply voltage'],BA3:['Move the lamp and note the resistance.','Lamp distance d'],BA4:['Change the incidence angle and read the displacement.','Angle of incidence i'],BA5:['Change the slit width and compare the central bands.','Slit width a'],BA6:['Move the candle and compare the image.','Candle position u']};
+const why=label=>/null|balance|deflection/i.test(label)?'A repeatable needle position lets you compare two circuit settings.':/focus|parallax|image/i.test(label)?'A sharply located image makes the distance reading reproducible.':/resonan/i.test(label)?'The strongest vibration identifies the resonant length.':/wire|length|diameter/i.test(label)?'The wire dimensions connect the meter readings to a material property.':/observ|record|reading|set/i.test(label)?'Written observations let you check the conclusion against evidence.':'Checking this separately helps you locate an error before it affects the result.';
+let mode='learn',serial=0;const sessions=new WeakMap();const modeBox=n('label',null,'vl6-mode'),switcher=n('select');switcher.setAttribute('aria-label','Lab mode');modeBox.append(n('span','Mode'),switcher);
+for(const k of ['Learn','Practice','Exam'])switcher.add(new Option(k,k.toLowerCase()));
+const routeExam=()=>/^#\/?exam(?:\/|$)/.test(location.hash);
+function syncMode(){switcher.value=routeExam()?'exam':mode;const root=q(document,'.vl6-page');sessions.get(root)?.refresh()}
+switcher.onchange=safe(()=>{if(switcher.value==='exam')location.hash='/exam';else{mode=switcher.value;if(routeExam())location.hash='/home';syncMode()}});
+q(document,'.header-inner')?.insertBefore(modeBox,q(document,'.header-actions'));window.addEventListener('hashchange',safe(syncMode));syncMode();
+const originals=[];
+function enhance(d,host,ctx,original){
+const root=host.closest('.experiment-page'),work=host.closest('.bench-card');if(!root||!work)return original.call(d,host,ctx);
+const undo=[],fresh=[],moves=[],observers=[];let nativeCleanup,called=false,mounted=false,failed=false;
+const own=x=>(fresh.push(x),x);const move=(x,to)=>{if(!x||!x.parentNode)return;const marker=document.createComment('6A');x.replaceWith(marker);moves.push([x,marker]);to.append(x)};
+const hide=x=>{if(x&&!x.hidden){x.hidden=true;undo.push(()=>x.hidden=false)}};
+const restore=()=>{for(const o of observers)o.disconnect();for(const [x,m] of moves.reverse())if(m.parentNode)m.replaceWith(x);for(const f of undo.reverse())safe(f)();for(const x of fresh)x.remove();for(const b of all(host,'[data-vl6-overflow]'))b.removeAttribute('data-vl6-overflow');root.classList.remove('vl6-page');delete root.dataset.phase;delete root.dataset.mode;sessions.delete(root)};
+try{
+const id=d.id,exam=ctx.exam,legacy=/^(B|C)/.test(id),prefix='vl6-'+(++serial),heading=q(root,'.page-heading');const children=Array.from(root.children);
+const stepsOut=n('div'),brief=own(n('section',null,'card vl6-brief')),coach=own(n('section',null,'vl6-coach')),sheet=own(n('section',null,'vl6-sheet')),finish=own(n('section',null,'card vl6-finish'));
+root.classList.add('vl6-page');root.dataset.phase='ready';root.append(brief,finish,sheet);work.before(coach);
+const setPhase=p=>{root.dataset.phase=p;const dest=p==='ready'?q(brief,'h2'):p==='finish'?q(finish,'h2'):coach;dest.tabIndex=-1;dest.focus({preventScroll:true});dest.scrollIntoView({block:'nearest'})};
+brief.append(n('h2','Get ready'),n('p',d.aim),n('strong','What to measure or observe'),n('p',words[id]),n('strong','Formula or principle'),n('p',principles[id]||d.formula,'formula'));
+const proc=d.procedure||[],prec=Array.from(d.precautions||[]).slice(0,3);for(const v of ['Check the instrument setting before recording.','Keep the sample or apparatus labelled.','Record observations with their units.'])if(prec.length<3)prec.push(v);
+const overview=[`Set up ${d.apparatus?.[0]||'the apparatus'} and check the starting conditions.`,words[id]?'Record: '+words[id]:'Record what changes as you work.',`Use your observations to ${d.subject==='Chemistry'?'support your inference':'check your result'}.`];
+brief.append(n('h3','Three steps'),list(overview,true));const kit=n('fieldset');kit.append(n('legend','Apparatus checklist'));
+for(const name of d.apparatus||[]){const l=n('label'),i=n('input');i.type='checkbox';l.append(i,document.createTextNode(name));kit.append(l)}
+brief.append(kit,n('h3','Three precautions'),list(prec),button('Start experiment',()=>setPhase('work'),'btn vl6-main'));
+const counter=n('strong'),instruction=n('p'),bar=n('progress'),note=n('p'),tools=n('div',null,'vl6-tools');note.setAttribute('role','status');bar.setAttribute('aria-label','Bench progress');coach.append(counter,instruction,bar,note,tools);
+const names=['Guide','Table','Graph','Viva','Record'],handle=button('Open lab notebook',()=>openSheet(!opened),'vl6-handle'),tabs=n('div',null,'vl6-tabs'),panels={},tabButtons={};let opened=false,selected='Guide';tabs.setAttribute('role','tablist');tabs.setAttribute('aria-label','Lab notebook');sheet.append(handle,tabs);
+function openSheet(v,name=selected){opened=v;selected=name;tabs.hidden=!v;handle.textContent=v?'Close lab notebook':'Open lab notebook';handle.setAttribute('aria-expanded',String(v));for(const key of names){panels[key].hidden=!v||name!==key;tabButtons[key].setAttribute('aria-selected',String(key===name));tabButtons[key].tabIndex=key===name?0:-1}}
+for(const k of names){const p=panels[k]=n('div',null,'vl6-panel'),t=tabButtons[k]=button(k,()=>openSheet(true,k));p.id=prefix+'-'+k;t.id=p.id+'-tab';p.setAttribute('role','tabpanel');p.setAttribute('aria-labelledby',t.id);t.setAttribute('role','tab');t.setAttribute('aria-controls',p.id);tabs.append(t);sheet.append(p);t.onkeydown=safe(e=>{let i=names.indexOf(k);if(e.key==='ArrowRight')i++;else if(e.key==='ArrowLeft')i+=4;else if(e.key==='Home')i=0;else if(e.key==='End')i=4;else return;e.preventDefault();const key=names[i%5];openSheet(true,key);tabButtons[key].focus()})}
+openSheet(false);sheet.addEventListener('keydown',e=>{if(e.key==='Escape'){openSheet(false);handle.focus()}});
+for(const x of children){if(x===work||x===heading)continue;const name=x.firstElementChild?.textContent||'';const tab=x.matches('.action-row')?'Record':x.matches('.graph-stack')?'Graph':name==='Observation table'?'Table':name==='Viva notebook'?'Viva':['Calculation','Result'].includes(name)?'Record':'Guide';move(x,panels[tab])}
+panels.Guide.append(n('h3','Bench checkpoints'),stepsOut);
+const emptyGraph=n('p','A graph will appear here when this practical produces one.');panels.Graph.append(emptyGraph);
+let steps=[],hint='',explanation='',mistakes=0,observationCount=0,graded=false,result='',whyAllowed=false,clicked=false,ring,timer;
+const fallback=()=>{const target=Number(q(host,'.ob-tag')?.textContent.match(/\/\s*(\d+)\s+observations/)?.[1]||1);return [{label:'Start the bench and check its settings',done:root.dataset.phase!=='ready'},{label:target>1?`Record ${target} observations`:'Record your first observation',done:observationCount>=target},{label:'Check your conclusion',done:graded}]};
+const activeSteps=()=>steps.length?steps:fallback();const couldGuide=()=>!exam&&mode==='learn';
+function draw(){if(failed)return;root.dataset.mode=exam?'exam':mode;const s=activeSteps(),j=s.findIndex(v=>!v.done),done=s.filter(v=>v.done).length;
+bar.max=s.length;bar.value=done;counter.textContent=exam?'Exam bench':j<0?'Bench checkpoints complete':`Step ${j+1} of ${s.length}`;
+const label=j<0?'Open Record to check your conclusion.':s[j].label;let action=label;
+if(couldGuide()&&j>=0){if(id==='A1'&&j===2)action='Select another wire and record readings to compare it with the first.';else if(nudges[id]&&(steps.length||j===1))action=nudges[id][0];else if(!steps.length&&j===1)action='Record: '+words[id];else if(/^\d/.test(label))action='Record '+label.charAt(0).toLowerCase()+label.slice(1)+'.'}
+instruction.textContent=exam?'Use the apparatus and record your own observations.':action;note.textContent=couldGuide()?explanation:'';note.hidden=!note.textContent;
+stepsOut.replaceChildren(list(s.map(v=>(v.done?'✓ ':'○ ')+v.label)));emptyGraph.hidden=!!q(panels.Graph,'svg');hintBtn.hidden=showBtn.hidden=!!exam;more.hidden=false;
+const header=q(document,'.app-header');if(header&&root.isConnected)root.style.setProperty('--header-height',Math.ceil(header.getBoundingClientRect().height)+'px')}
+function progress(items){const before=steps;steps=items.map(v=>({label:String(v.label),done:v.done===true}));const newly=steps.find(v=>v.done&&before.some(o=>o.label===v.label&&!o.done));if(newly){explanation='Why: '+why(newly.label);whyAllowed=true}draw()}
+function say(text){hint=String(text||'').replace(/^Lab coach:\s*/i,'');if(clicked&&/^(fix|check wiring|first |enter |complete |not yet|too |close the key|adjust .*first|remove .*first)/i.test(hint)){clicked=false;mistakes++;explanation='Try again: '+hint}draw()}
+const hintBtn=button('Hint',()=>{note.hidden=false;note.textContent=hint||nudges[id]?.[0]||proc[0]||'Check the starting settings against the guide.'});
+function glow(x){if(!x)return;clearTimeout(timer);ring?.classList.remove('vl6-ring');ring=x;x.classList.add('vl6-ring');x.scrollIntoView({block:'center',behavior:'instant'});timer=setTimeout(()=>x.classList.remove('vl6-ring'),2600)}
+const showBtn=button('Show me',()=>{let term=nudges[id]?.[1];if(id==='A1'&&steps[1]?.done)term='Select wire';const controls=all(host,'input,select,.terminal,button,svg text').filter(x=>!x.closest('[hidden]')&&!x.hasAttribute('data-vl6-overflow'));
+const name=x=>x.getAttribute('aria-label')||x.labels?.[0]?.innerText||x.closest('.control')?.querySelector('label')?.innerText||x.textContent||'';let target=term&&controls.find(x=>name(x).toLowerCase().includes(term.toLowerCase()));
+if(id==='A1'&&!q(host,'.cable'))target=q(host,'.terminal[aria-label="Cell 3V plus terminal"]')||target;
+if(!target){const text=(hint+' '+(activeSteps().find(v=>!v.done)?.label||'')).toLowerCase();target=controls.find(x=>{const a=name(x).trim().toLowerCase();return a.length>=3&&text.includes(a)})}
+note.hidden=false;if(target){glow(target);note.textContent='Look at the highlighted '+name(target).trim()+'. You control it.'}else note.textContent='This instruction has no single labelled apparatus target. Open Guide for the procedure.'});
+const more=n('details',null,'vl6-menu'),menu=n('div');more.append(n('summary','More'),menu);tools.append(hintBtn,showBtn,more);
+const setNote=text=>{note.hidden=false;note.textContent=text};
+function finishScreen(){const s=activeSteps(),native=q(panels.Record,'.answer-feedback')?.innerText||'',feedback=result||native;const errors=feedback.match(/(?:percentage error[^.%]*?\d+(?:\.\d+)?\s*%|percentage error is undefined at zero)/gi)||[];
+finish.replaceChildren(n('h2','Attempt review'),n('p',`${s.filter(v=>v.done).length} of ${s.length} checkpoints complete · ${mistakes} recorded mistakes`),list(s.map(v=>(v.done?'✓ ':'○ ')+v.label)),n('h3','Result'),n('p',feedback||'Not checked yet. Return to Record and check your answer.'),n('p',errors.length?errors.join(' · '):'Percentage error: '+(graded?'not reported for this result.':'not available until a numerical result is checked.')),n('h3','Two tips for next time'),list(prec.slice(0,2)),button('Return to bench',()=>setPhase('work'),'btn vl6-main'));openSheet(false);setPhase('finish')}
+const review=button('Review this attempt',finishScreen);panels.Record.append(review);review.hidden=!!exam;
+function benchButtons(){return all(host,'button').filter(x=>!x.hidden&&!x.closest('[hidden]')&&!x.closest('.vl6-menu'))}
+function pack(){for(const b of benchButtons()){if(exam&&/guide|hint|show me|auto.?wire/i.test(b.textContent)){hide(b);continue}if(!b.hasAttribute('data-vl6-overflow'))b.setAttribute('data-vl6-overflow','')}emptyGraph.hidden=!!q(panels.Graph,'svg')}
+more.addEventListener('toggle',safe(()=>{if(!more.open)return;menu.replaceChildren();for(const b of benchButtons()){const t=button(b.textContent.trim()||b.getAttribute('aria-label'),()=>{more.open=false;b.click()});t.disabled=b.disabled;menu.append(t)}menu.append(button('Open notebook',()=>{more.open=false;openSheet(true)}));if(!exam)menu.append(button('Review attempt',()=>{more.open=false;finishScreen()}))}));
+const proxy={...ctx,benchOnly:true,progress(items){ctx.progress(items);safe(progress)(items)},hint(text){ctx.hint(text);safe(say)(text)}};
+const watch=(node,fn,options)=>{if(!node)return;const o=new MutationObserver(safe(fn));o.observe(node,options);observers.push(o)};
+const on=(node,event,fn,capture=false)=>node.addEventListener(event,safe(fn),{capture,signal:ctx.signal});
+on(root,'click',()=>{clicked=true;queueMicrotask(()=>{clicked=false})},true);
+on(host,'lab:observation',e=>{observationCount=e.detail.count;graded=false;result='';explanation='Why: '+why('observation');draw()});
+on(host,'lab:chem-progress',e=>{if(e.detail.type==='attempt'){observationCount=0;graded=false;mistakes=0;result=''}else observationCount=e.detail.rows?.length||0;if(e.detail.type==='observation'){graded=false;result='';explanation='Why: '+why('observation')}if(e.detail.type==='graded')grade(e.detail.score>=1,e.detail.result);draw()});
+function grade(ok,text){graded=true;result=text||'Answer checked.';if(!ok)mistakes++;if(!exam)finishScreen()}
+on(host,'lab:result',e=>grade(e.detail.correct,e.detail.result));
+called=true;nativeCleanup=original.call(d,host,proxy);mounted=true;
+const ob=q(host,'.ob3'),chem=q(host,':scope > article'),record=panels.Record,obs=q(panels.Table,'.observation-host'),actions=q(record,'.action-row');
+if(legacy){hide(obs?.parentElement);hide(q(record,'.calculation')?.parentElement);hide(q(record,'.answer-feedback')?.parentElement);for(const b of all(actions||record,'button'))if(b.textContent==='Check my answer')hide(b)}
+if(ob){const section=q(ob,'.ob-panel:not(.ob-live)');if(section){const chart=q(section,'.ob-charts');move(q(section,'.ob-scroll'),panels.Table);move(chart,panels.Graph);move(section,record);hide(q(section,'h3'));for(const b of all(section,'button'))if(b.textContent==='New attempt')hide(b);const nativeResult=q(section,'.ob-row.ob-entry')?.previousElementSibling;if(exam)hide(nativeResult)}
+const msg=q(ob,'.ob-note');watch(msg,()=>say(msg.textContent),{childList:true,subtree:true,characterData:true})}
+if(chem){const nodes=Array.from(chem.children),table=q(chem,'table')?.parentElement;if(table){const chart=table.nextElementSibling;move(table,panels.Table);move(chart,panels.Graph)}
+const i=nodes.findIndex(x=>x.textContent==='Calculation & inference');if(i>=0){for(const x of nodes.slice(i)){if(x===nodes.at(-1)){for(const b of all(x,'button')){if(b.textContent==='Print record page'&&!exam){move(b,record);const shellPrint=all(actions||record,'button').find(v=>v!==b&&v.textContent===b.textContent);hide(shellPrint)}else hide(b)}continue}if(exam&&x.matches('p[role=status]'))hide(x);move(x,record)}}
+hide(nodes.find(x=>x.textContent==='Observation notebook'));const msg=q(chem,'p[aria-live]');watch(msg,()=>say(msg.textContent),{childList:true,subtree:true,characterData:true})}
+if(exam){for(const b of all(record,'button'))if(/print|review attempt/i.test(b.textContent))hide(b);hide(stepsOut.parentElement===panels.Guide?stepsOut:null)}
+const feedback=q(record,'.answer-feedback');if(!legacy&&!exam)watch(feedback,()=>{if(!q(feedback,'.feedback')){graded=false;result='';return}mistakes+=all(feedback,'.retry').length;graded=true;result=feedback.textContent;finishScreen()},{childList:true});
+watch(host,records=>{if(records.some(r=>Array.from(r.addedNodes).some(x=>x.nodeType===1&&(x.matches('button')||q(x,'button')))))pack()},{childList:true,subtree:true});
+watch(panels.Graph,()=>{emptyGraph.hidden=!!q(panels.Graph,'svg')},{childList:true,subtree:true});
+const start=q(brief,'button');on(start,'click',()=>{if(!whyAllowed)explanation='';draw()});
+pack();sessions.set(root,{refresh:draw});draw();if(window.ResizeObserver){const o=new ResizeObserver(safe(()=>{const h=q(document,'.app-header');if(h&&root.isConnected)root.style.setProperty('--header-height',Math.ceil(h.getBoundingClientRect().height)+'px')}));const h=q(document,'.app-header');if(h)o.observe(h);observers.push(o)}
+ctx.onDispose(()=>{clearTimeout(timer);ring?.classList.remove('vl6-ring');for(const o of observers)o.disconnect();sessions.delete(root)});return nativeCleanup;
+}catch(e){failed=true;safe(restore)();console.warn('Guidance unavailable; using original bench.',e);if(!called)return original.call(d,host,ctx);if(!mounted)throw e;return nativeCleanup}
+}
+for(const d of lab.registry.values()){if(typeof d.mount!=='function')continue;const fn=d.mount;originals.push(fn);d.mount=function(host,ctx){return enhance(this,host,ctx,fn)}}
+}catch(e){console.warn('Part 6A was not installed.',e)}})();
+</script>
+<style>
+.vl6b{color:#1f2a44;background:white;border:1px solid #4fc3f7;border-radius:12px;margin-block:12px;font:inherit;padding:12px}.vl6b summary{cursor:pointer;min-height:44px;align-content:center;font-weight:700}.vl6b label{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin-inline-end:12px;flex-wrap:wrap}.vl6b input,.vl6b select{min-height:44px}.vl6b canvas{width:100%;max-width:420px;display:block;height:auto;background:white}.vl6b small{display:block;font-size:1rem}.vl6b-needle{transform:rotate(var(--live-angle))!important;transition:none!important}.vl6b-scale{width:min(100%,360px);touch-action:pan-y}.vl6b output{font-variant-numeric:tabular-nums}.vl6b-figure{margin:10px 0}.vl6b-fx{pointer-events:none}
+@media print{.vl6b{display:none!important}}
+</style>
+<script>
+(()=>{'use strict';try{
+const L=window.Lab;if(!L||!(L.registry instanceof Map)||L.live)return;
+const clamp=(v,a,b)=>Math.min(b,Math.max(a,v)),jobs=new Set(),pref=matchMedia('(prefers-reduced-motion: reduce)');
+let frame=0,previous=0,particleCount=0;
+function schedule(){if(!frame&&jobs.size&&!document.hidden)frame=requestAnimationFrame(tick)}
+function tick(now){frame=0;const dt=previous?clamp((now-previous)/1000,0,.1):0;previous=now;
+ for(const job of jobs){try{job(dt)}catch(error){jobs.delete(job);console.warn('Instrument animation stopped.',error)}}schedule()}
+document.addEventListener('visibilitychange',()=>{if(frame)cancelAnimationFrame(frame);frame=previous=0;schedule()});
+function subscribe(job){jobs.add(job);schedule();return()=>{jobs.delete(job);if(!jobs.size){cancelAnimationFrame(frame);frame=previous=0}}}
+function spring(x){let speed=0;return{get value(){return x},step(goal,dt){if(pref.matches){speed=0;return x=goal}const steps=Math.max(1,Math.ceil(dt*120)),h=dt/steps;for(let i=0;i<steps;i++){speed+=(360*(goal-x)-21*speed)*h;x+=speed*h}return x}}}
+function particles(){const dots=[];return{emit(x,y){for(let i=0;i<8&&particleCount<150;i++){const a=i*Math.PI/4;dots.push({x,y,vx:Math.cos(a)*26,vy:Math.sin(a)*26-14,life:.32});particleCount++}},step(dt){for(let i=dots.length-1;i>=0;i--){const d=dots[i];d.life-=dt;if(d.life<=0){dots.splice(i,1);particleCount--;continue}d.x+=d.vx*dt;d.y+=d.vy*dt;d.vy+=60*dt}return dots},clear(){particleCount-=dots.length;dots.length=0}}}
+function stopwatch(){return{time:0,speed:1,paused:false,step(dt){const d=this.paused?0:dt*this.speed;this.time+=d;return d}}}
+L.live=Object.freeze({subscribe,spring,particles,stopwatch});
+const el=(tag,parent,text)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(parent)parent.append(n);return n};
+const all=(p,s)=>Array.from(p.querySelectorAll(s));
+function dashedScale(g,x,y,length,div){g.strokeStyle='#1f2a44';g.beginPath();for(let i=-div;i<=div;i++){const px=x+i*length/div;g.moveTo(px,y);g.lineTo(px,y+(i%5===0?13:6))}g.stroke()}
+function add(host,ctx,def){const clock=stopwatch(),dust=particles(),state=new WeakMap(),owned=[],clean=[],meterState=new WeakMap();let stopped=false,dirty=true,meters=[],lamps=[],wires=[],hot=false,short=false,warningWas=false,wire=null,rider=null,fly=false,jump=0,opt=null,lastDrawing='',lastText='',phase=0,stop=()=>{};
+ const box=el('details',host);box.className='vl6b';owned.push(box);const summary=el('summary',box,'Instrument settings');
+ const listen=(node,event,fn)=>{node.addEventListener(event,fn);clean.push(()=>node.removeEventListener(event,fn))};
+ function select(label,values,fn){const l=el('label',box,label),s=el('select',l);for(const v of values)el('option',s,v);listen(s,'change',()=>{fn(s.value);dirty=true});return s}
+ const speed=select('Playback',['1×','5×','10×','Paused'],v=>{clock.paused=v==='Paused';clock.speed=parseInt(v)||1});
+ let eye=0,bias=0;const axis=select('Viewing angle',['Straight on','From left','From right'],v=>eye=v==='Straight on'?0:v==='From left'?-1:1);
+ const cal=select('Meter zero',['Correctly zeroed','Offset by one division'],v=>bias=v==='Correctly zeroed'?0:1);
+ const time=el('output',box,'0.0 s');time.setAttribute('aria-label','Simulation stopwatch');el('small',box,'Analogue effects are visual only. Record the native instrument reading.');
+ let canvas,c,caption,range,kind='',contact=0,scaleValue=0,lastContact=null;
+ const optics=/^B[1-8]$/.test(def.id)&&def.id!=='B5';
+ if(optics||def.id==='A1'){
+  const fig=el('figure',host);owned.push(fig);fig.className='vl6b vl6b-figure';box.before(fig);caption=el('figcaption',fig);canvas=el('canvas',fig);canvas.width=720;canvas.height=216;canvas.setAttribute('aria-hidden','true');c=canvas.getContext('2d');if(c)c.scale(2,2);
+  if(def.id==='A1'||def.id==='B6'){kind=def.id==='A1'?'screw':'vernier';const l=el('label',fig,kind==='screw'?'Turn thimble':'Move vernier');range=el('input',l);range.className='vl6b-scale';range.type='range';range.min=kind==='screw'?'0':'0.5';range.max=kind==='screw'?'1':'5.5';range.step='.01';range.value=kind==='screw'?'1':'1.5';const display=el('output',l);listen(range,'input',()=>{if(kind==='screw')range.value=String(Math.max(contact,+range.value));else{const native=host.querySelector('input[aria-label="Microscope"]');if(native){native.value=range.value;native.dispatchEvent(new Event('input',{bubbles:true}))}}dirty=true});range._display=display}
+ }
+ function dispose(){if(stopped)return;stopped=true;stop();obs.disconnect();for(const fn of clean)fn();dust.clear();for(const n of meters)n.classList.remove('vl6b-needle');for(const n of lamps)n.style.removeProperty('filter');for(const n of wires)n.style.removeProperty('transform');for(const n of owned)n.remove()}
+ const obs=new MutationObserver(list=>{for(const m of list){if(m.target===host||(!m.target.closest?.('.vl6b,.vl6b-fx')&&m.target.nodeType===1)){dirty=true;break}}});
+ ctx.onDispose(dispose);if(ctx.signal?.aborted){dispose();return}ctx.signal?.addEventListener('abort',dispose,{once:true});
+ obs.observe(host,{subtree:true,childList:true,attributes:true,attributeFilter:['cx','fill','transform']});
+ for(const e of ['input','change','click','pointermove'])listen(host,e,()=>{dirty=true});
+ function scan(){dirty=false;meters=all(host,'.draggable line[style*="transform-origin"]');axis.parentElement.hidden=cal.parentElement.hidden=!meters.length;
+  for(const n of meters){const deg=parseFloat((n.style.transform.match(/rotate\(([-.\d]+)/)||[])[1]);if(!Number.isFinite(deg))continue;
+   const face=n.parentElement,label=face.querySelector('text[y="74"]')?.textContent||'',parsed=label.match(/^([-+.\d]+).*?LC\s*([.\d]+)/),bipolar=!!face.querySelector('text[y="41"]');let s=meterState.get(n);if(!s){s={spring:spring(bipolar?0:-55),unit:.3};meterState.set(n,s)}
+   if(parsed&&Math.abs(+parsed[1])>0&&Math.abs(deg-(bipolar?0:-55))>.01)s.unit=clamp(Math.abs((deg-(bipolar?0:-55))*Number(parsed[2])/Number(parsed[1])),.001,9);
+   s.goal=clamp(deg+(bias+.5*eye)*s.unit,-55,55);n.classList.add('vl6b-needle')}
+  lamps=all(host,'.draggable circle[r="16"]');for(const n of lamps)n.style.filter=n.getAttribute('fill')==='#FFD23F'?'drop-shadow(0 0 4px #ffd23f)':'none';
+  const warn=all(host,'.warning').filter(n=>!n.hidden).map(n=>n.textContent).join(' ');short=/shorted|fuse blown/i.test(warn)||all(host,'.draggable text[y="74"]').some(n=>n.textContent==='FUSE BLOWN');hot=short||/excessive current|exceeds its rating/.test(warn)||meters.some(n=>{const m=n.parentElement.querySelector('text[y="74"]')?.textContent.match(/^([-\d.]+)\s*mA/);return m&&Math.abs(+m[1])>100});
+  wires=all(host,'.cable path:nth-child(2)');if(short&&!warningWas&&!pref.matches&&wires.length){const n=wires[0],pt=n.getPointAtLength(0);dust.emit(pt.x,pt.y)}warningWas=short;
+  if(def.id==='A6'){const s=host.querySelector('svg[aria-label="Sonometer bench"]');const raw=s?.querySelector('path[d^="M20 92"]');if(raw&&wire?.node!==raw){const d=raw.getAttribute('d'),m=d.match(/Q([\d.]+) ([\d.]+) ([\d.]+) 92/);if(m){wire={node:raw,d,x:+m[1],amp:92-(+m[2]),end:+m[3]};rider=all(s,'path').find(n=>n.getAttribute('stroke-width')==='2.5'&&n!==raw);const resonant=s.textContent.includes('RIDER FLEW OFF');if(resonant&&!fly)jump=0;fly=resonant;if(fly){rider=document.createElementNS(s.namespaceURI,'path');rider.setAttribute('d',`M${wire.x-5} 84l5 -9 5 9`);rider.setAttribute('stroke','#1f2a44');rider.setAttribute('fill','none');s.append(rider)}}}}
+  if(optics){const rail=host.querySelector('svg[aria-label^="Optical bench"]'),dot=rail?.querySelector('circle[cy="343"][r="3.5"]');opt=dot?Number(dot.getAttribute('cx'))-160:null}
+  if(range){if(kind==='screw'){const m=host.textContent.match(/Observed d = ([\d.]+) mm/);contact=m?+m[1]:0;if(contact!==lastContact){range.value='1';lastContact=contact}range.min=String(contact)}else{const src=host.querySelector('input[aria-label="Microscope"]');if(src)range.value=src.value}scaleValue=+range.value;const v=scaleValue.toFixed(2)+(kind==='screw'?' mm':' cm');if(range._display.textContent!==v)range._display.textContent=v}
+ }
+ function path(points,col,width=2){c.beginPath();points.forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y));c.strokeStyle=col;c.lineWidth=width;c.stroke();c.lineWidth=1}
+ function draw(){if(!c)return;const key=[opt,scaleValue,contact].join('/');if(key===lastDrawing)return;lastDrawing=key;c.clearRect(0,0,360,108);c.fillStyle='#1f2a44';c.font='13px system-ui';
+  if(range){const tick=Math.round(scaleValue*100),ref=180;caption.textContent=kind==='screw'?'Screw gauge · close the jaws gently':'Travelling microscope · vernier fine focus';
+   dashedScale(c,ref,20,135,15);for(let j=-15;j<=15;j++){const v=tick+j;if(v%5===0)c.fillText(kind==='screw'?String((v%50+50)%50):(v/100).toFixed(2),ref+j*9-8,54)}path([[174,12],[186,12],[180,19],[174,12]],'#1f2a44');
+   if(kind==='screw'){const gap=(scaleValue-contact)*100;c.fillStyle='#4fc3f7';c.fillRect(65,68,20,27);c.fillRect(85+contact*100+gap,68,70,27);c.fillStyle='#1f2a44';c.fillRect(85,69,contact*100,24);c.fillText(gap<.1?'In contact':'Jaws open',245,86)}else{const split=clamp(opt||0,-30,30);path([[120,85],[240,85]],'#4fc3f7');path([[180+split,70],[180+split,99]],'#ff4f70')}return}
+  if(opt===null){caption.textContent='Use the ray trace on the bench.';return}caption.textContent='Focus viewer · schematic ray bundle and image';const lens=100,screen=218,focus=screen-clamp(opt,-32,32)*1.6;
+  path([[16,52],[290,52]],'#4fc3f7',1);path([[lens,13],[lens,91]],'#1f2a44',3);path([[screen,14],[screen,90]],'#1f2a44');for(const h of [-23,23])path([[22,52+h],[lens,52+h],[266,52+h*(1-(266-lens)/(focus-lens))]],'#ff4f70',1.5);
+  const delta=clamp(opt,-24,24)*.48;c.save();c.filter=`blur(${Math.min(3,Math.abs(opt)/10)}px)`;for(const [dx,col] of [[0,'#4fc3f7'],[delta,'#ff4f70']])path([[313+dx,70],[313+dx,34],[310+dx,42],[316+dx,42],[313+dx,34]],col,2);c.restore();c.fillText('screen',196,102);c.fillText('image',296,102)}
+ let layer=null,wait=0;
+ function update(dt){if(!host.isConnected||ctx.signal?.aborted){dispose();return}wait+=dt;if(wait<1/30)return;dt=wait;wait=0;if(dirty)scan();const step=clock.step(dt);phase=(phase+step*10)%628;const t=clock.time.toFixed(1)+' s';if(box.open&&lastText!==t){time.textContent=t;lastText=t}
+  for(const n of meters){const s=meterState.get(n);if(!s)continue;const jitter=pref.matches?0:.13*Math.min(1,s.unit)*Math.sin(phase*1.7);n.style.setProperty('--live-angle',clamp(s.spring.step(s.goal,step)+jitter,-55,55).toFixed(3)+'deg')}
+  for(const n of wires)n.style.transform=hot&&!pref.matches?`translateY(${(.45+.45*Math.sin(phase*.04)).toFixed(2)}px)`:'';
+  if(wire){const a=pref.matches?0:wire.amp*Math.sin(phase*2.3);wire.node.setAttribute('d',wire.d.replace(/Q[\d.]+ [\d.]+/,`Q${wire.x} ${92-a}`));if(rider){if(fly)jump=Math.min(1,jump+step*1.8);rider.style.transform=fly?`translate(${24*jump}px,${-Math.sin(jump*Math.PI)*40+12*jump}px)`:`translateY(${-a*.5}px)`;if(pref.matches)rider.style.transform=''}}
+  const dots=dust.step(step);if(dots.length&&wires[0]){const board=wires[0].ownerSVGElement;if(!layer||layer.parentNode!==board){layer=document.createElementNS(board.namespaceURI,'path');layer.classList.add('vl6b-fx');layer.setAttribute('stroke','#ff8a3d');layer.setAttribute('stroke-width','2');board.append(layer);owned.push(layer)}layer.setAttribute('d',dots.map(p=>`M${p.x} ${p.y}l${p.vx*.09} ${p.vy*.09}`).join(' '))}else if(layer)layer.removeAttribute('d');draw()}
+ scan();draw();stop=subscribe(update)
+}
+for(const d of L.registry.values()){if(d.subject!=='Physics'||typeof d.mount!=='function')continue;const mount=d.mount;d.mount=function(host,ctx){const cleanup=mount.apply(this,arguments);try{add(host,ctx,d)}catch(e){console.warn('Physics visuals unavailable; original bench retained.',e)}return cleanup}}
+}catch(e){console.warn('Part 6B was not installed.',e)}})();
+</script>
+<!-- PART 6C · Paste this entire block immediately before </body>. -->
+<style>
+.vl6c{--ink:#1f2a44;--sky:#4fc3f7;--ice:#e8f6ff;--sun:#ffd23f;--orange:#ff8a3d;--pink:#ff4f70;color-scheme:light;color:var(--ink);background:white;border:2px solid var(--sky);border-radius:18px;overflow:hidden;margin:12px 0;font:inherit;line-height:1.45}
+.vl6c *{box-sizing:border-box}.vl6c [hidden]{display:none!important}
+.vl6c header,.vl6c .v6-body{padding:14px}.vl6c header{background:var(--ice);border-bottom:1px solid var(--sky)}
+.vl6c h3,.vl6c h4,.vl6c p{margin:0}.vl6c h4{font:800 15px var(--body,system-ui)}
+.vl6c .v6-kicker{font-weight:900;letter-spacing:.07em;color:var(--ink);font-size:14px}.vl6c h3{margin:3px 0 6px}
+.vl6c .v6-body,.vl6c .v6-stack{display:grid;gap:10px;min-width:0}.vl6c .v6-row{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.vl6c button,.vl6c select{font:700 14px/1.3 var(--body,system-ui);min-height:44px;max-width:100%;padding:7px 10px;color:var(--ink);background:white;border:1px solid #88b7cd;border-radius:10px;overflow-wrap:anywhere}
+.vl6c button[aria-pressed=true],.vl6c .v6-main{background:var(--sun);border-color:var(--ink)}.vl6c button:focus-visible,.vl6c input:focus-visible,.vl6c textarea:focus-visible,.vl6c summary:focus-visible{outline:3px solid #167ba7;outline-offset:2px}
+.vl6c .v6-clock{border-top:1px solid #b9deed;padding-top:8px}.vl6c .v6-clock select{width:auto}.vl6c label{display:grid;gap:4px;font-weight:800;min-width:0}.vl6c textarea,.vl6c input{background:white;color:var(--ink);font:inherit}
+.vl6c .v6-note{padding:8px 10px;background:var(--ice);border-radius:9px;min-height:38px}.vl6c .v6-read{font-variant-numeric:tabular-nums;font-weight:800}
+.vl6c .v6-tools{display:flex;flex-wrap:wrap;gap:5px}.vl6c [data-tool]{display:inline-flex;align-items:center;gap:6px;touch-action:none;user-select:none;cursor:grab}
+.vl6c .v6-icon{position:relative;display:inline-block;width:10px;height:23px;background:var(--ice);border:2px solid var(--ink);border-radius:2px 2px 6px 6px;flex:none}
+.vl6c [data-tool=Dropper] i,.vl6c [data-tool=Pipette] i,.vl6c [data-tool=Burette] i{width:7px;transform:rotate(20deg);background:var(--sky)}
+.vl6c [data-tool=Dropper] i:before,.vl6c [data-tool=Pipette] i:before{content:'';position:absolute;top:-3px;left:-4px;width:10px;height:9px;border-radius:5px;background:var(--ink)}
+.vl6c [data-tool=Burette] i:after{content:'';position:absolute;bottom:3px;left:-4px;width:11px;height:3px;background:var(--orange)}
+.vl6c [data-tool=Spatula] i,.vl6c [data-tool=Holder] i,.vl6c [data-tool='Flame wire'] i{width:4px;transform:rotate(25deg)}.vl6c [data-tool=Spatula] i:after{content:'';position:absolute;bottom:-1px;left:-4px;width:9px;height:8px;border-radius:2px;background:var(--ink)}
+.vl6c [data-tool=Burner] i{height:13px;background:var(--sky);border-radius:2px}.vl6c [data-tool=Burner] i:after{content:'';position:absolute;bottom:10px;left:0;width:7px;height:10px;border-radius:80% 0 70% 40%;background:var(--orange)}
+.vl6c [data-tool=Litmus] i{width:9px;background:var(--pink);transform:rotate(12deg);border-radius:1px}.vl6c .v6-ghost{position:fixed;z-index:120;pointer-events:none;inset:0 auto auto 0;background:var(--sun);border:1px solid var(--ink);padding:6px 10px;border-radius:10px;font-weight:800}
+.vl6c .v6-scene{position:relative;isolation:isolate;display:flex;align-items:end;justify-content:center;gap:8px;min-height:142px;padding:15px 7px 8px;background:var(--ice);border:1px solid #9acde2;border-radius:13px}
+.vl6c .v6-scene.v6-tile{background:white;box-shadow:inset 0 -7px 0 #d9e5eb}.vl6c button.v6-sample{flex:1;max-width:145px;min-width:0;background:transparent;border:1px dashed transparent;padding:8px 0 3px;line-height:1.25}
+.vl6c button.v6-sample:focus,.vl6c button.v6-sample[data-current=true]{border-color:#357b9e}.vl6c [data-over=true]{outline:3px solid var(--orange);outline-offset:-2px}
+.vl6c .v6-glass{position:relative;display:block;isolation:isolate;width:30px;height:62px;margin:0 auto 6px;background:white;border:2px solid #42708d;border-top:3px solid var(--sky);border-radius:2px 2px 15px 15px;overflow:hidden}
+.vl6c .v6-flask .v6-glass{width:68px;height:66px;background:#42708d;clip-path:polygon(36% 0,64% 0,64% 31%,100% 91%,96% 100%,4% 100%,0 91%,36% 31%);border:0;border-radius:0}
+.vl6c .v6-flask .v6-glass:before{content:'';position:absolute;inset:2px;background:white;clip-path:inherit}
+.vl6c .v6-liquid{position:absolute;left:0;right:0;bottom:0;height:42%;background:var(--fluid,#dceff7);border-top:1px solid #7396aa}
+.vl6c .v6-flask .v6-liquid{inset:auto 4px 3px;height:40%;clip-path:polygon(18% 0,82% 0,100% 92%,97% 100%,3% 100%,0 92%)}
+.vl6c .v6-cloud,.vl6c .v6-gas,.vl6c .v6-fume,.vl6c .v6-stream,.vl6c .v6-flame{display:block;position:absolute;pointer-events:none;opacity:0}
+.vl6c .v6-cloud{inset:auto 1px 2px;height:30px;border-radius:36%;background:var(--solid,#efd79b);border:1px dotted #788896;transform-origin:bottom}
+.vl6c .v6-gas{left:40%;bottom:4px;width:6px;height:6px;border:1px solid #608397;border-radius:50%;box-shadow:5px -9px 0 -1px #bad5df,-5px -17px 0 -1px #bedce7}
+.vl6c .v6-fume{bottom:91px;left:48%;width:14px;height:19px;background:#9caebb;border-radius:70% 20% 72% 30%}.vl6c .v6-stream{top:2px;left:49%;height:27px;width:3px;background:var(--sky);border-radius:4px}
+.vl6c .v6-scene .v6-drip{height:7px;width:5px;border-radius:55%;background:#884994}.vl6c .v6-flame{right:5%;bottom:30px;width:15px;height:31px;transform:rotate(12deg);border-radius:80% 12% 65% 45%;border:1px solid #496779;background:var(--fire,#4fc3f7)}
+.vl6c .v6-sample small{font-size:14px;display:block}.vl6c .v6-bottle:before{content:'';display:inline-block;width:9px;height:13px;border:1px solid var(--ink);border-top:4px solid var(--ink);border-radius:2px;background:var(--ice);margin-right:5px;vertical-align:middle}
+.vl6c details{border:1px solid #b9deed;border-radius:10px;padding:0 9px}.vl6c details[open]{padding-bottom:9px}.vl6c .v6-log{max-height:200px;overflow:auto}.vl6c .v6-log li{white-space:pre-wrap;overflow-wrap:anywhere}.vl6c .v6-zoom svg{width:180px;max-width:100%;height:145px;margin:auto}.vl6c .v6-status{min-height:22px}
+.vl6c .v6-jet{position:absolute;top:4px;left:calc(50% - 6px);width:12px;height:34px;border:2px solid #42708d;border-radius:2px 2px 5px 5px;background:white}.vl6c .v6-jet:after{content:'';position:absolute;bottom:-8px;left:2px;width:4px;height:7px;background:#42708d}.vl6c .v6-jet[data-step='2'],.vl6c .v6-jet[data-step='3']{background:#934c9c}.vl6c .v6-jet[data-step='2'] i{position:absolute;bottom:1px;left:1px;width:6px;height:8px;background:white;border:1px solid var(--ink);border-radius:50%}.vl6c .v6-jet~.v6-stream{top:45px}.vl6c .v6-scene:has(.v6-jet){min-height:175px}.vl6c .v6-scene:has(.v6-jet) .v6-stream{top:46px}
+.vl6c .v6-water{display:inline-block;position:relative;width:58px;height:36px;border:2px solid #42708d;border-top:none;border-radius:0 0 7px 7px;background:linear-gradient(to top,#afe5fa 66%,white 66%);overflow:hidden}.vl6c .v6-water i{position:absolute;bottom:2px;left:20px;width:6px;height:6px;border-radius:50%;border:1px solid #44778f;box-shadow:10px -5px 0 -1px white,-8px 3px 0 -1px white;opacity:0}
+@media(prefers-reduced-motion:reduce){.vl6c *{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+@media print{.vl6c,.vl6c-native-summary{display:none!important}}
+</style>
+<script>
+(() => {
+  'use strict';
+  try {
+    const registry = window.Lab?.registry;
+    if (!(registry instanceof Map)) return;
+    const mark = Symbol.for('virtual-lab.6c.mount.v1');
+    const T = {prep:'Dissolve & make to 250 mL',acid:'Add dilute H₂SO₄',warm:'Warm flask to 65 °C',drop:'One drop · 0.05 mL',fast:'Open stopcock',close:'Close',record:'Record endpoint',fresh:'Refill + fresh 20 mL'};
+    const S = {look:'Colour & Smell',heat:'Dry Heating',flame:'Flame Test',dil:'Anion: dil. H₂SO₄',conc:'Anion: conc. H₂SO₄',anion:'Anion Confirmatory',group:'Run Group Test',cation:'Cation Confirmatory'};
+    const kits = {C3a:['Spatula','Dropper','Pipette','Test tube'],C3b:['Pipette'],C3c:['Thermometer','Pipette'],C3d:['Probe'],C3e:['Capillary'],C3f:['Spatula','Test tube'],C3g:['Pipette','Test tube'],C3h:['Dropper'],C3i:['Dropper','Paper','Dropper']};
+    function el(tag,parent,text,cl) { const n=document.createElement(tag); if(cl)n.className=cl; if(text!=null)n.textContent=text; if(parent)parent.append(n); return n; }
+    function text(n,s) { if(n.textContent!==String(s))n.textContent=s; }
+    function scaffold(host,ctx,id,cleanup) {
+      const base=host.querySelector('article'); if(!base)return;
+      const sections=[...base.children].filter(n=>n.tagName==='SECTION');
+      const [stage,controls]=sections; if(!stage||!controls)return;
+      const originalButtons=[...controls.querySelectorAll('button')];
+      const buttons=new Map(originalButtons.map(b=>[b.textContent.trim(),b]));
+      const tit=id==='C1a'||id==='C1b',salt=id==='C2',exam=!!ctx.exam;
+      if(tit&&!buttons.has(T.drop)||salt&&!buttons.has(S.group)||!originalButtons.length)return;
+      const life=new AbortController(),signal=life.signal;
+      const panel=el('section',null,null,'vl6c');panel.setAttribute('aria-label','Hands-on chemistry bench');
+      let closed=false,tid=0,job=null,fast=false,paused=false,rate=1,previous=0,forward=false,drag=null,over=null,ghost=null,locked=false;
+      let glasses=false,tool='',picked=0,stained=false,steps=0,aliquot=false,swirled=false,tiled=false,read=false,hold=0,lastLevel=null,delivered=0,observation='',lastTest='',selected='',bathTemp=24,fx=null;
+      const tubes=Array.from({length:salt?3:1},()=>({sample:false,used:false,hot:false,held:false,drops:0,fluid:'#e3f4fb',reading:'',litmus:'',solid:null}));
+      const tried=new Set(),tools=new Map(),samples=[],jobsOff=[];
+      const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+      const active=()=>!closed&&!ctx.signal?.aborted&&panel.isConnected&&!document.hidden&&(!ctx.isActive||ctx.isActive());
+      const guard=fn=>(...args)=>{if(closed)return;try{return fn(...args);}catch(err){dispose();console.warn('Part 6C disabled for this bench:',err);}};
+      const on=(node,event,fn,capture=false)=>node.addEventListener(event,guard(fn),{capture,signal});
+      function dispose(){if(closed)return;closed=true;clearTimeout(tid);life.abort();ghost?.remove();if(over)delete over.dataset.over;while(jobsOff.length){try{jobsOff.pop()();}catch{}}panel.remove();}
+      cleanup(dispose);
+      function btn(p,label,fn,cl){const b=el('button',p,label,cl);b.type='button';if(fn)on(b,'click',fn);return b;}
+      function fold(p,title){const d=el('details',p);el('summary',d,title);return d;}
+      function station(p,title,key,cl){const b=btn(p,title,()=>act(key),cl);b.dataset.target=key;return b;}
+      const header=el('header',panel);el('p',header,id+' / CHEMISTRY STUDIO','v6-kicker');
+      el('h3',header,tit?'Titration bench':salt?'Salt analysis bench':'Practical bench');
+      el('p',header,'Drag an instrument to a target, or tap the instrument and then its target.');
+      const body=el('div',panel,null,'v6-body'),safety=el('div',body,null,'v6-row');
+      const ppe=btn(safety,'Put on goggles',()=>{glasses=true;ppe.textContent='Goggles on';ppe.disabled=true;work.hidden=false;say('Eye protection fitted.');},'v6-main');
+      el('span',safety,'Virtual equipment only. Do not smell unknown chemicals.');
+      const work=el('div',body,null,'v6-stack');work.hidden=true;
+      const settings=el('div',work,null,'v6-stack');
+      const scene=el('div',work,null,'v6-scene');
+      for(let i=0;i<tubes.length;i++){
+        const b=station(scene,'','vessel'+i,'v6-sample'+(tit?' v6-flask':''));
+        const glass=el('span',b,null,'v6-glass');glass.setAttribute('aria-hidden','true');
+        const liquid=el('i',glass,null,'v6-liquid'),cloud=el('i',glass,null,'v6-cloud'),gas=el('i',glass,null,'v6-gas');
+        const name=salt?'Tube '+(i+1):tit?'Conical flask':'Work station';el('b',b,name);const tag=el('small',b,'');
+        b.setAttribute('aria-label',name);samples.push({b,glass,liquid,cloud,gas,tag});
+      }
+      const stream=el('i',scene,null,'v6-stream'),fume=el('i',scene,null,'v6-fume'),flame=el('i',scene,null,'v6-flame');
+      for(const n of [stream,fume,flame])n.setAttribute('aria-hidden','true');
+      const meter=el('p',work,'','v6-read'),desk=el('div',work,null,'v6-tools'),stations=el('div',work,null,'v6-row');
+      const stat=el('p',body,'Put on goggles to begin.','v6-note');stat.setAttribute('role','status');
+      const say=s=>text(stat,s);
+      const teach=!exam?el('p',body,'','v6-status'):null;
+      const clock=el('div',body,null,'v6-row v6-clock');
+      const pause=btn(clock,'Pause',()=>{if(!live())return;paused=!paused;previous=performance.now();pause.textContent=paused?'Resume':'Pause';pause.setAttribute('aria-pressed',String(paused));if(paused){clearTimeout(tid);tid=0;}else wake();draw();});
+      const speed=el('select',clock);speed.setAttribute('aria-label','Technique clock speed');[1,5,10].forEach(k=>{const o=el('option',speed,k+'×');o.value=k;});
+      on(speed,'change',()=>{rate=Number(speed.value);previous=performance.now();});el('span',clock,'Technique clock · exam time is unchanged');
+      function live(){return active()&&!(exam&&document.querySelector('.exam-banner')?.textContent.includes('New Exam'));}
+      function ok(){if(!live())return false;if(!glasses||paused||job){say(!glasses?'Put on goggles first.':paused?'Resume the technique clock first.':'Finish the current step first.');return false;}return true;}
+      function press(label){const b=buttons.get(label);if(!live()||!b||b.disabled||!b.isConnected)return false;forward=true;try{b.click();}finally{forward=false;}return true;}
+      function choose(name){tool=name;tools.forEach((b,k)=>b.setAttribute('aria-pressed',String(k===name)));}
+      function addTool(name){if(tools.has(name))return;const b=btn(desk,'',()=>{if(!ok())return;choose(name);say(name+' selected. Choose a target.');});b.dataset.tool=name;b.setAttribute('aria-pressed','false');const i=el('i',b,null,'v6-icon');i.setAttribute('aria-hidden','true');el('span',b,name);tools.set(name,b);}
+      function clearDrag(){if(over)delete over.dataset.over;over=null;ghost?.remove();ghost=null;drag=null;}
+      on(desk,'pointerdown',e=>{const b=e.target.closest('[data-tool]');if(!b||!e.isPrimary||e.button!==0||!ok())return;drag={b,x:e.clientX,y:e.clientY,id:e.pointerId,moved:false};b.setPointerCapture(e.pointerId);});
+      on(desk,'pointermove',e=>{if(!drag||drag.id!==e.pointerId)return;if(!drag.moved&&Math.hypot(e.clientX-drag.x,e.clientY-drag.y)<7)return;if(!drag.moved){drag.moved=true;choose(drag.b.dataset.tool);ghost=el('span',panel,tool,'v6-ghost');ghost.setAttribute('aria-hidden','true');}ghost.style.transform='translate('+(e.clientX+8)+'px,'+(e.clientY-35)+'px)';const n=document.elementFromPoint(e.clientX,e.clientY)?.closest('[data-target]');if(over)delete over.dataset.over;over=n&&panel.contains(n)?n:null;if(over)over.dataset.over='true';});
+      let suppressClick=false;
+      on(desk,'pointerup',e=>{if(!drag||drag.id!==e.pointerId)return;const moved=drag.moved;const n=document.elementFromPoint(e.clientX,e.clientY)?.closest('[data-target]');clearDrag();if(moved){suppressClick=true;if(n&&panel.contains(n))act(n.dataset.target);}});
+      on(desk,'pointerdown',()=>{suppressClick=false;},true);
+      on(desk,'click',e=>{if(suppressClick&&e.detail){suppressClick=false;e.stopImmediatePropagation();e.preventDefault();}},true);
+      on(desk,'pointercancel',clearDrag);on(desk,'lostpointercapture',clearDrag);
+      function jobFor(ms,frame,done){job={time:0,ms,frame,done};frame(0);wake();}
+      function effect(kind,i=picked,colour='',ms=1600){const t=tubes[i];t.solid=null;fx={kind,i,colour,time:0,ms};paint(0);wake();}
+      function paint(p){if(!fx)return;const {kind,i,colour}=fx,v=samples[i],r=reduced.matches;
+        stream.style.left=(100*(i+.5)/tubes.length)+'%';fume.style.left=stream.style.left;
+        stream.style.opacity=String((kind==='pour'||kind==='drop')&&p<.94?1:0);stream.classList.toggle('v6-drip',kind==='drop');stream.style.transform=kind==='drop'&&!r?'translateY('+Math.round(p*24)+'px)':'';
+        if(kind==='ppt'){v.cloud.style.background=colour||'#e4ddc1';v.cloud.style.opacity=String(Math.min(1,p*2));v.cloud.style.transform='scaleY('+(r?.45:1-.72*Math.max(0,(p-.55)/.45))+')';if(p>=1)tubes[i].solid=colour||'#e4ddc1';}
+        if(kind==='gas'||kind==='boil'){v.gas.style.opacity=String(p<1?1:0);v.gas.style.transform=r?'':'translateY(-'+Math.round((p*3%1)*22)+'px)';fume.style.opacity=String(p<1&&/fumes|vapours/i.test(observation)?.45:0);fume.style.transform=r?'':'translateY(-'+Math.round(p*12)+'px)';}
+        if(kind==='swirl')v.glass.style.transform=r?'':'rotate('+Math.round(Math.sin(p*Math.PI*4)*8)+'deg)';
+        if(kind==='flame'){flame.style.background=colour||'#4fc3f7';flame.style.opacity='1';}
+      }
+      function resetVisual(){fx=null;stream.style.opacity=fume.style.opacity=flame.style.opacity='0';samples.forEach((v,i)=>{v.gas.style.opacity='0';v.glass.style.transform='';v.cloud.style.opacity=tubes[i].solid?'1':'0';});}
+      let status='',acc=0,fastAcc=0,thermal=null,zoomBox=null,zoomPanel=null,massInput=null,priorFluid=null;
+      function inspect(){const s=stage.querySelector('svg');if(!s)return null;const vals=[...s.querySelectorAll('text')].map(n=>n.textContent);const value=vals.find(v=>/^\d+\.\d+ mL$/.test(v));if(!value)return null;return {volume:parseFloat(value),initial:parseFloat((vals.find(v=>v.startsWith('Initial '))||'').slice(8)),status:vals.at(-1),colour:s.querySelector('path[fill]:last-of-type')?.getAttribute('fill')||'#e3f4fb',temp:vals.find(v=>v.endsWith(' °C'))};}
+      function syncTitre(){const hit=inspect();if(!hit)return;if(lastLevel!==hit.volume||status!==hit.status)hold=0;lastLevel=hit.volume;status=hit.status;aliquot=status!=='Empty flask';delivered=aliquot?Math.max(0,Math.round((hit.volume-hit.initial)*100)):0;const old=tubes[0].fluid;tubes[0].fluid=hit.colour;if(old!==hit.colour){priorFluid=old;samples[0].liquid.style.transition=reduced.matches?'none':'background-color '+(.9/rate)+'s linear';}if(status==='Persistent light pink'&&!locked)wake();draw();}
+      function draw(){samples.forEach((v,i)=>{const t=tubes[i];v.b.dataset.current=String(picked===i);v.liquid.style.backgroundColor=t.fluid;v.liquid.style.opacity=salt&&!t.sample?'0':'1';text(v.tag,salt?(t.hot?'Hot':t.used?'Used':t.sample?'Loaded':'Clean'):tit?(status||'Empty flask'):(lastTest||'Ready'));});
+        if(tit)text(meter,(lastLevel==null?'Burette not read':lastLevel.toFixed(2)+' mL reading')+' · '+Math.floor(delivered/5)+' drops · '+(delivered/100).toFixed(2)+' mL delivered'+(thermal!=null?' · '+thermal+' °C':'')+(status==='Persistent light pink'?' · pink '+Math.floor(hold/1000)+'/30 s':''));
+        else if(salt)text(meter,'Tube '+(picked+1)+' · '+tubes[picked].drops+' drops · '+(tubes[picked].drops*.05).toFixed(2)+' mL added'+(stained?' · tip contaminated':''));
+        else text(meter,observation||'Readings come from the original experiment.');
+        if(teach&&salt){const next=[S.look,S.flame,S.heat,S.dil,S.conc,S.anion,S.group,S.cation].find(n=>!tried.has(n));text(teach,next?'Practice suggestion: '+next+'. Use a fresh portion.':'Compare the observations in your notebook before identifying the salt.');}
+      }
+      function busy(){return job||fx||fast||(tit&&!locked&&status==='Persistent light pink'&&hold<30000);}
+      function wake(){if(!tid&&!paused&&active()&&busy()){previous=performance.now();tid=setTimeout(tick,75);}}
+      const tick=guard(()=>{tid=0;if(paused||!live()){fast=false;return;}const now=performance.now(),real=Math.min(250,Math.max(0,now-previous)),dt=real*rate;previous=now;
+        if(job){const j=job;j.time=Math.min(j.ms,j.time+dt);j.frame(j.time/j.ms);if(j.time>=j.ms&&job===j){job=null;j.done();}}
+        if(fx){const f=fx;f.time+=dt;paint(Math.min(1,f.time/f.ms));if(f.time>=f.ms&&fx===f){fx=null;stream.style.opacity='0';}}
+        if(fast){fastAcc+=real;if(fastAcc>=80){fastAcc=0;oneDrop();}}
+        if(tit&&!fast&&!locked&&status==='Persistent light pink'){hold=Math.min(30000,hold+dt);}
+        acc+=dt;if(acc>=200){acc=0;draw();}if(busy()&&!tid)tid=setTimeout(tick,75);else if(!busy())draw();});
+      function suspend(){clearTimeout(tid);tid=0;fast=false;clearDrag();}
+      on(document,'visibilitychange',()=>document.hidden?suspend():wake());on(host,'lab:resume',()=>{fast=false;wake();});on(window,'pagehide',suspend);
+      function labButtons(names){names.forEach(n=>addTool(n));}
+      function dropCount(){const t=tubes[picked];t.drops++;return t;}
+      function cleanGlass(){const t=tubes[picked];if(t.hot&&!t.held)return say('Hot glass: use the holder before moving it.');if(t.hot)return say('Leave the tube in the cooling rack before washing it.');Object.assign(t,{sample:false,used:false,held:false,bottle:null,drops:0,fluid:'#e3f4fb',reading:'',litmus:'',solid:null});resetVisual();say('Clean tube ready for a fresh portion.');draw();}
+      function readZoom(){if(!aliquot)return say('Prepare the standard and pipette an aliquot before reading.');const source=stage.querySelector('svg');if(!source)return;const copy=source.cloneNode(true);copy.setAttribute('viewBox','154 16 120 120');copy.removeAttribute('style');copy.setAttribute('aria-label','Magnified upper meniscus at '+lastLevel.toFixed(2)+' mL');zoomBox.replaceChildren(copy);zoomPanel.open=true;read=true;say('Eye-level upper meniscus: '+lastLevel.toFixed(2)+' mL.');}
+      let jet=null;
+      function jetState(){if(jet){jet.dataset.step=String(steps);jet.setAttribute('aria-label',['Empty burette','Rinsed burette','Filled burette with trapped air','Filled burette with clear jet'][steps]);}}
+      function titrateSetup(){jet=el('span',scene,null,'v6-jet');jet.setAttribute('role','img');el('i',jet);jetState();const original=controls.querySelector('input[type=number]');if(!original)throw Error('Missing balance');let l=el('label',settings,original.closest('label').querySelector('span').textContent);massInput=el('input',l);massInput.type='number';massInput.step=original.step;massInput.min=original.min;massInput.value=original.value;massInput.inputMode='decimal';on(massInput,'input',()=>{if(!original.disabled)original.value=massInput.value;});on(original,'input',()=>massInput.value=original.value);
+        labButtons(['Burette','Pipette','Dropper',...(id==='C1a'?['Burner']:[])]);
+        [['Rinse station','rinse'],['Titrant bottle','fill'],['Waste beaker','bleed'],['White tile','tile'],['Read meniscus','zoom'],['Swirl flask','swirl'],['Fast flow','fast'],['Close tap','stop'],['Record endpoint','record'],['Fresh aliquot','fresh']].forEach(([l,k])=>station(stations,l,k));
+        zoomPanel=fold(work,'Eye-level meniscus');zoomBox=el('div',zoomPanel,null,'v6-zoom');el('p',zoomBox,'Read the meniscus to capture a magnified view.');
+        syncTitre();
+      }
+      function oneDrop(){const before=lastLevel;if(!press(T.drop)){fast=false;return;}syncTitre();if(before===lastLevel){fast=false;say('No liquid delivered. Check the original bench reading.');return;}resetVisual();effect('drop',0,'',fast?80:420);}
+      let pipRinsed=false;
+      function titAction(k){
+        if(k==='stop'){fast=false;press(T.close);say('Stopcock closed.');return;}
+        if(k==='rinse'){if(tool==='Pipette'){pipRinsed=true;return say('Pipette rinsed with standard solution.');}if(tool!=='Burette')return say('Select the burette or pipette to rinse it.');if(aliquot)return say('Finish this run before setting up another burette.');steps=1;jetState();effect('pour');return say('Burette rinsed with titrant.');}
+        if(k==='fill'||k==='bleed'){if(tool!=='Burette'||steps!==(k==='fill'?1:2))return say('Rinse, fill, then run liquid through the burette tip into waste.');steps++;jetState();effect('pour');return say(k==='fill'?'Burette filled. A bubble is visible in the jet.':'Jet full; air bubble expelled. Waste is not part of the titre.');}
+        if(k==='tile'){tiled=true;scene.classList.add('v6-tile');return say('White tile placed beneath the flask.');}
+        if(k==='zoom')return readZoom();
+        if(k==='fresh'){if(!aliquot)return say('Prepare your first aliquot with the pipette.');fast=false;if(press(T.fresh)){locked=false;read=false;swirled=false;hold=0;thermal=24;resetVisual();syncTitre();say('Fresh aliquot. Read the new initial level.');}return;}
+        if(k==='swirl'){if(!aliquot||locked)return say('Use a fresh aliquot.');swirled=true;resetVisual();effect('swirl');return say('Flask swirled without splashing.');}
+        if(k==='record'){fast=false;if(!aliquot||locked||!delivered)return say('A fresh run with delivered titrant is needed.');if(!read||!tiled||!swirled)return say('Read the meniscus, use the white tile and swirl before recording.');if(status==='Persistent light pink'&&hold<30000)return say('Observe the pale pink for 30 technique seconds without another drop.');if(press(T.record)){locked=true;draw();say('Run recorded by the original bench: '+status+'.');}return;}
+        if(k==='vessel0'&&tool==='Pipette'){if(aliquot)return say('Use Fresh aliquot for a repeat.');if(!pipRinsed||steps!==3)return say('Rinse the pipette and complete the burette setup first.');press(T.prep);syncTitre();if(!aliquot)return say(base.querySelector('p[role=status]')?.textContent||'Check the weighed mass.');massInput.disabled=true;thermal=24;effect('pour');return say('20.00 mL aliquot transferred. Read the initial upper meniscus.');}
+        if(!aliquot||locked)return say('Prepare the standard or start a fresh aliquot.');
+        if(k==='vessel0'&&tool==='Dropper'){if(delivered)return say('Acid must be added before any titrant.');press(T.acid);syncTitre();effect('pour');return say('Dilute acid added using the original bench dose.');}
+        if(k==='vessel0'&&tool==='Burner'&&id==='C1a'){fast=false;const start=thermal??24;say('Warming the flask, not the burette.');jobFor(4200,p=>{thermal=Math.round(start+(65-start)*p);draw();},()=>{press(T.warm);syncTitre();say('Flask warmed to 65 °C. Do not boil the titration mixture.');});return;}
+        if(k==='fast'||k==='vessel0'&&tool==='Burette'){if(!read||!tiled)return say('Read the initial meniscus and place the white tile first.');if(k==='fast'){fast=true;fastAcc=0;wake();say('Stopcock open. Close it before finishing drop by drop.');}else{fast=false;oneDrop();say('Stopcock closed after one drop.');}return;}
+        say('Choose a matching instrument and target.');
+      }
+      function readEffect(i){const s=stage.querySelector('svg');if(!s)return;const paths=s.querySelectorAll('path');const fill=paths[1]?.getAttribute('fill');if(fill){samples[i].liquid.style.transition=reduced.matches?'none':'background-color '+(1.4/rate)+'s linear';tubes[i].fluid=fill;}const dots=s.querySelectorAll('circle');const f=paths[paths.length-1];if(lastTest===S.flame)effect('flame',i,f?.getAttribute('fill'));else if(dots.length&&dots[0].getAttribute('fill')==='none')effect('gas',i);else if(dots.length)effect('ppt',i,fill,1800);else if(/fumes|vapours/i.test(observation)&&!/^no /i.test(observation))effect('gas',i);}
+      function reagentShelf(){const f=fold(settings,'Reagent shelf');const shelf=el('div',f,null,'v6-row');
+        const pickBottle=(label,action,value)=>{const b=btn(shelf,label,()=>{if(!ok())return;selected=action;if(value!=null)controls.querySelector('select').value=value;choose('Dropper');for(const x of shelf.children)x.setAttribute('aria-pressed',String(x===b));say(label+' selected. Dispense above a fresh portion.');},'v6-bottle');b.setAttribute('aria-pressed','false');};
+        pickBottle('Dilute H₂SO₄',S.dil);pickBottle('Concentrated H₂SO₄',S.conc);for(const o of controls.querySelector('select').options)pickBottle(o.text,S.group,o.value);pickBottle('Anion confirmation kit',S.anion);pickBottle('Cation confirmation kit',S.cation);
+      }
+      function notebook(){const d=fold(work,'My observation notebook');const obs=el('textarea',el('label',d,'What did you observe?')),inf=el('textarea',el('label',d,'What do you infer?'));obs.maxLength=inf.maxLength=1000;const log=el('ol',d,null,'v6-log');btn(d,'Save notebook entry',()=>{if(!live())return;const a=obs.value.trim(),b=inf.value.trim();if(!a||!b)return say('Write both an observation and an inference.');if(log.children.length>=100)return say('This attempt already has 100 notes.');el('li',log,'Tube '+(picked+1)+' · '+(tubes[picked].reading||'General note')+'\nObservation: '+a+'\nInference: '+b);obs.value=inf.value='';say('Note saved for this attempt; it does not change your score.');});}
+      function saltSetup(){labButtons(['Test tube','Spatula','Dropper','Burner','Holder','Flame wire','Litmus','Waft']);reagentShelf();notebook();[['Wash station','wash'],['Replace tip','tip'],['Touch glass rim','rim'],['Cooling rack','cool']].forEach(([l,k])=>station(stations,l,k));}
+      function saltRun(label){const t=tubes[picked];const bottle=label===S.group?label+':'+controls.querySelector('select').value:label;
+        if(tool==='Dropper'&&t.sample&&t.used&&!stained&&t.bottle===bottle){dropCount();effect('drop');draw();return say('One additional 0.05 mL drop. Same test; no duplicate observation logged.');}
+        if(!t.sample||t.used)return say('Use a clean tube and load a fresh portion with the spatula.');if(label===S.heat&&!t.held)return say('Secure the tube with its holder before heating.');
+        if(tool==='Dropper'&&stained){dropCount();t.used=true;t.fluid='#b3a3a6';t.reading='Mixed sample';resetVisual();effect('ppt',picked,'#a3989e');draw();return say('Mixed, unreliable observation: the tip touched glass. No test was logged. Replace the tip and wash the tube.');}
+        t.bottle=tool==='Dropper'?bottle:null;if(tool==='Dropper')dropCount();t.used=true;lastTest=label;const i=picked;resetVisual();effect(tool==='Dropper'?'drop':label===S.heat?'flame':'pour',i,'',650);say('Observing the sample…');
+        jobFor(650,()=>{},()=>{if(!press(label))return;t.reading=label;tried.add(label);t.hot=label===S.heat;t.litmus=/turns damp red litmus blue/i.test(observation)?'Damp red paper turns blue.':'';resetVisual();readEffect(i);draw();say(observation||'Read the native observation table.');});draw();}
+      function saltAction(k){const t=tubes[picked];if(k==='wash'){if(tool!=='Test tube')return say('Select the test tube, then the wash station.');return cleanGlass();}if(k==='tip'){stained=false;return say('Clean dropper tip fitted.');}if(k==='rim'){if(tool!=='Dropper')return say('Select a dropper first.');stained=true;draw();return say('Tip touched the rim. This dropper is contaminated.');}if(k==='cool'){if(!t.hot||!t.held)return say('Move a hot tube with the holder.');say('Tube cooling in the rack.');return jobFor(3000,()=>{},()=>{t.hot=false;t.held=false;draw();say('Tube cool enough to wash.');});}
+        if(!k.startsWith('vessel'))return;picked=Number(k.slice(6));const q=tubes[picked];draw();
+        if(tool==='Holder'){q.held=true;return say('Holder secured on tube '+(picked+1)+'.');}if(tool==='Test tube'||!tool){if(q.hot&&!q.held)return say('Do not handle hot glass without a holder.');return say('Tube '+(picked+1)+' selected.');}
+        if(tool==='Spatula'){if(q.used||q.hot||q.sample)return say('A fresh portion needs a clean, empty tube.');q.sample=true;draw();return say('Fresh portion loaded.');}
+        if(tool==='Litmus'){return say(q.litmus||'No litmus reading is reported for this portion. Do not infer a result from the paper.');}
+        if(tool==='Waft'){if(q.used)return say('Never sniff or waft unknown reaction gases. Use the recorded observation.');return saltRun(S.look);}
+        if(tool==='Dropper'&&!selected)return say('Select a labelled bottle from the shelf.');const n={Dropper:selected,Burner:S.heat,'Flame wire':S.flame}[tool];if(n)saltRun(n);
+      }
+      let actionSelect=null;const actionNames=[...buttons.keys()];
+      function otherSetup(){const names=kits[id];if(!names||names.length!==actionNames.length)throw Error('Unrecognised control layout');labButtons(names);const label=el('label',settings,'Bench operation');actionSelect=el('select',label);actionNames.forEach((n,i)=>{const o=el('option',actionSelect,n+' · '+names[i]);o.value=n;});on(actionSelect,'change',()=>choose(names[actionSelect.selectedIndex]));choose(names[0]);}
+      function otherRun(n){const idx=actionNames.indexOf(n);if(idx<0)return;if(tool!==kits[id][idx])return say('Use the '+kits[id][idx].toLowerCase()+' for this operation.');lastTest=n;observation='';resetVisual();effect(tool==='Dropper'?'drop':tool==='Pipette'?'pour':'swirl');jobFor(850,()=>{},()=>{press(n);if(/no precipitate|negative/i.test(observation))resetVisual();else if(/precipitate|\bppt\b|crystals|turbid/i.test(observation))effect('ppt');else if(/effervescence|bubbles/i.test(observation))effect('gas');const c=/violet/i.test(observation)?'#9566b3':/pale.green/i.test(observation)?'#bfdfca':/light blue/i.test(observation)?'#a9d8f2':null;if(c)tubes[0].fluid=c;draw();say(observation||'See the original bench record.');});}
+      function act(key){if(key==='stop'&&tit){fast=false;return say('Stopcock closed.');}if(!ok())return;if(tit)titAction(key);else if(salt)saltAction(key);else if(key==='vessel0')otherRun(actionSelect.value);draw();}
+      on(base,'lab:chem-progress',e=>{if(e.detail?.type!=='observation')return;const row=e.detail.rows?.at(-1);if(row)observation=String(salt?row[1]:row.join(' · '));});
+      stage.before(panel);
+      if(tit)titrateSetup();else if(salt)saltSetup();else otherSetup();
+      const bath=fold(work,'Water-only heating practice');el('p',bath,'Separate beaker of pure water at 1 atm. This does not heat your sample or change its readings.');const bathVis=el('span',bath,null,'v6-water');bathVis.setAttribute('aria-hidden','true');const steam=el('i',bathVis);const bathOut=el('p',bath,'24 °C · water at rest','v6-read');
+      btn(bath,'Heat water',()=>{if(!ok())return;const start=bathTemp;if(start>=100)return say('The water is already at boiling point.');jobFor(6000,p=>{bathTemp=Math.round(start+(100-start)*p);text(bathOut,bathTemp+' °C · warming');},()=>{text(bathOut,'100 °C · boiling');steam.style.opacity='1';jobFor(1800,p=>{steam.style.transform=reduced.matches?'':'translateY(-'+Math.round((p*4%1)*18)+'px)';},()=>{steam.style.transform='';});say('Water is boiling. Its temperature stays at the boiling point during the phase change.');});});
+      const native=fold(base,'Original bench diagram and controls');native.className='vl6c-native-summary';panel.after(native);native.append(stage,controls);if(!tit&&!salt&&controls.querySelector('input,select'))native.open=true;
+      jobsOff.push(()=>{if(native.parentNode){native.before(stage,controls);native.remove();}});
+      on(controls,'click',e=>{const b=e.target.closest('button');if(forward||!b||!originalButtons.includes(b))return;e.stopImmediatePropagation();e.preventDefault();if(!ok())return;const n=b.textContent.trim();
+        if(tit){if(n===T.prep){choose('Pipette');act('vessel0');}else if(n===T.acid||n===T.warm||n===T.drop){choose(n===T.acid?'Dropper':n===T.warm?'Burner':'Burette');act('vessel0');}else act(({[T.fast]:'fast',[T.close]:'stop',[T.record]:'record',[T.fresh]:'fresh'})[n]);}
+        else if(salt){choose(n===S.look?'Waft':n===S.heat?'Burner':n===S.flame?'Flame wire':'Dropper');if(tool==='Dropper')selected=n;saltRun(n);}else{actionSelect.value=n;choose(kits[id][actionNames.indexOf(n)]);otherRun(n);}},true);
+      if(tit){const mo=new MutationObserver(guard(()=>{if(!panel.isConnected)return;syncTitre();}));mo.observe(stage,{subtree:true,childList:true});jobsOff.push(()=>mo.disconnect());}
+      btn(body,'Use original bench only',dispose);draw();return dispose;
+    }
+    for(const [id,d] of registry){if(!/^C(?:1[ab]|2|3[a-i])$/.test(id)||typeof d.mount!=='function'||d.mount[mark])continue;
+      const original=d.mount;
+      function mounted(host,ctx={}){
+        const nativeCleanup=original.apply(this,arguments);let off=()=>{},dead=false,version=0;
+        const start=()=>{if(dead||ctx.signal?.aborted)return;try{off();scaffold(host,ctx,id,fn=>{off=fn;});}catch(e){off();console.warn('Part 6C: original controls retained.',e);}};
+        const reset=e=>{if(e.detail?.type==='attempt'&&e.detail?.id===id){const n=++version;queueMicrotask(()=>{if(n===version)start();});}};
+        const stop=()=>{if(dead)return;dead=true;off();host.removeEventListener('lab:chem-progress',reset);ctx.signal?.removeEventListener('abort',stop);};
+        try{host.addEventListener('lab:chem-progress',reset);ctx.signal?.addEventListener('abort',stop,{once:true});start();}catch{stop();}
+        return ()=>{try{stop();}finally{if(typeof nativeCleanup==='function')nativeCleanup();}};
+      }
+      Object.defineProperty(mounted,mark,{value:true});d.mount=mounted;
+    }
+  } catch(err){console.warn('Part 6C could not initialise; the original lab is still available.',err);}
+})();
+</script>
+
+
 </body>
 </html>
